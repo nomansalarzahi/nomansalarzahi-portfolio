@@ -1,7 +1,11 @@
-import { contacts } from "../data/site.js";
-import { faInstagram, faTelegram, faLinkedinIn } from "@fortawesome/free-brands-svg-icons";
-import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
 // ربات شناور: SVG، حالت‌ها و انیمیشن‌ها از طراحی اصلی
+import { contacts } from "../data/site.js";
+import {
+  faInstagram,
+  faTelegram,
+  faLinkedinIn,
+} from "@fortawesome/free-brands-svg-icons";
+import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
 const CSS = String.raw`
     /* Smooth Floating Physics */
     @keyframes floatBody {
@@ -180,21 +184,49 @@ const CSS = String.raw`
 .eye-group { transition: transform .2s cubic-bezier(.22,1,.36,1), opacity .2s; }
 .bot-btn { position: fixed; left: 4px; bottom: 0; width: 164px; height: 164px; z-index: 20; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .bot-btn svg { width: 100%; height: 100%; overflow: visible; }
-.bot-panel { position: fixed; left: 16px; bottom: 166px; z-index: 20; width: min(22rem, calc(100vw - 32px)); max-height: min(32rem, calc(100vh - 186px)); overflow-y: auto; padding: 1rem; background: var(--tile, #131e24); color: var(--text); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 18px 40px rgb(0 0 0 / .4); font-size: .95rem; }
-.bot-panel[hidden] { display: none; }
-.bot-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: .5rem; }
-.bot-head small, .bot-hint { color: var(--muted); }
-.bot-panel button { font: inherit; color: inherit; background: none; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; padding: .25rem .7rem; }
-.bot-panel button:hover, .bot-panel button[aria-pressed="true"] { border-color: #00d1b2; }
-.bot-questions { display: grid; gap: .4rem; margin: .6rem 0; }
-.bot-questions button { text-align: start; }
-.bot-answer { white-space: pre-line; border-inline-start: 2px solid #00d1b2; padding-inline-start: .75rem; }
-.bot-answer:empty { display: none; }
-.bot-moods { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .8rem; }
-@media (max-width: 45rem) { .bot-btn { width: 124px; height: 124px; } .bot-panel { bottom: 128px; max-height: calc(100vh - 148px); } .inner main { padding-bottom: 6rem; } }
-@media (prefers-reduced-motion: reduce) { .bot-btn * { animation: none !important; transition: none !important; } }
+.bot-panel { position: fixed; left: 16px; bottom: 166px; z-index: 20; display: flex; flex-direction: column; width: min(23rem, calc(100vw - 32px)); height: min(36rem, calc(100vh - 186px)); height: min(36rem, calc(100dvh - 186px)); overflow: hidden; background: #0e161b; color: #f2f0e9; border: 1px solid #30434a; border-radius: 12px; box-shadow: 0 18px 40px rgb(0 0 0 / .45); font-size: .92rem; }
+.bot-panel[hidden], .tg-moods[hidden] { display: none; }
+.bot-panel button { font: inherit; color: inherit; cursor: pointer; }
+.tg-head { display: flex; align-items: center; gap: .6rem; padding: .55rem .8rem; background: #182630; }
+.tg-avatar { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: #00d1b2; font-size: 1.3rem; }
+.tg-name { flex: 1; line-height: 1.5; }
+.tg-name small { display: block; color: #00d1b2; }
+.tg-icon { background: none; border: 0; width: 2rem; height: 2rem; border-radius: 50%; }
+.tg-icon:hover { background: #263943; }
+.tg-body { position: relative; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: .5rem; padding: .8rem; background: radial-gradient(#1b2b33 1px, transparent 1px) 0 0 / 18px 18px; }
+.tg-msg { flex-shrink: 0; max-width: 86%; padding: .45rem .75rem .25rem; border-radius: 14px; line-height: 1.85; animation: tg-in .25s ease-out; }
+.tg-msg p { white-space: pre-line; }
+.tg-msg time { display: block; text-align: end; font-size: .7rem; opacity: .6; }
+.tg-bot { align-self: flex-end; background: #1f3039; border-bottom-left-radius: 4px; }
+.tg-user { align-self: flex-start; background: #0d5c50; border-bottom-right-radius: 4px; }
+[dir="ltr"] .tg-bot { align-self: flex-start; }
+[dir="ltr"] .tg-user { align-self: flex-end; }
+[dir="ltr"] .tg-bot { border-radius: 14px 14px 14px 4px; }
+[dir="ltr"] .tg-user { border-radius: 14px 14px 4px 14px; }
+[dir="rtl"] .tg-bot { border-radius: 14px 14px 14px 4px; }
+[dir="rtl"] .tg-user { border-radius: 14px 14px 4px 14px; }
+.tg-typing { display: flex; gap: 4px; padding: .8rem .9rem; }
+.tg-typing i { width: 7px; height: 7px; border-radius: 50%; background: #aab8b5; animation: tg-dot 1s infinite; }
+.tg-typing i:nth-child(2) { animation-delay: .15s; }
+.tg-typing i:nth-child(3) { animation-delay: .3s; }
+.tg-social { display: flex; gap: .5rem; margin: .5rem 0; }
+.tg-social a { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: #2b424d; transition: background-color .2s, transform .2s; }
+.tg-social a:hover { background: #00d1b2; color: #081312; transform: translateY(-2px); }
+.tg-social svg { width: 1.25rem; height: 1.25rem; fill: currentColor; }
+.tg-keys { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem; padding: .5rem; background: #182630; }
+.tg-keys button { background: #263943; border: 0; border-radius: 8px; padding: .4rem .5rem; line-height: 1.6; font-size: .82rem; }
+.tg-keys button:hover { background: #31505c; }
+.tg-keys button:disabled { opacity: .5; cursor: wait; }
+.tg-moods { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .25rem; padding: .4rem; background: #182630; }
+.tg-moods button { background: none; border: 1px solid #30434a; border-radius: 8px; padding: .1rem .4rem; }
+.tg-moods button[aria-pressed="true"] { border-color: #00d1b2; }
+.tg-moods small { width: 100%; text-align: center; color: #aab8b5; }
+@keyframes tg-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes tg-dot { 50% { transform: translateY(-4px); opacity: .5; } }
+@media (max-width: 45rem) { .bot-btn { width: 124px; height: 124px; } .bot-panel { left: 8px; bottom: 128px; width: calc(100vw - 16px); height: calc(100vh - 148px); height: calc(100dvh - 148px); } .inner main { padding-bottom: 6rem; } }
+@media (prefers-reduced-motion: reduce) { .bot-btn *, .bot-panel * { animation: none !important; transition: none !important; } }
 `;
- 
+
 const SVG = String.raw`<svg id="titaniumRobotSvg" viewBox="0 0 400 400" class="w-full h-full overflow-visible" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <!-- Brushed Titanium Body Gradients -->
@@ -479,167 +511,211 @@ const SVG = String.raw`<svg id="titaniumRobotSvg" viewBox="0 0 400 400" class="w
             </g>
           </g>
         </svg>`;
- 
+
 // سؤال‌ها و جواب‌ها: برای افزودن، یک مورد جدید بنویس
 const QA = [
-  ["هوش مصنوعی چطور کار می‌کند؟", `هوش مصنوعی امروزی بیشتر بر پایه‌ی «یادگیری ماشین» است. به‌جای اینکه برنامه‌نویس همه‌ی قانون‌ها را یکی‌یکی بنویسد، به مدل تعداد بسیار زیادی مثال نشان داده می‌شود تا الگوها را خودش پیدا کند.
+  [
+    "هوش مصنوعی چطور کار می‌کند؟",
+    `هوش مصنوعی امروزی بیشتر بر پایه‌ی «یادگیری ماشین» است. به‌جای اینکه برنامه‌نویس همه‌ی قانون‌ها را یکی‌یکی بنویسد، به مدل تعداد بسیار زیادی مثال نشان داده می‌شود تا الگوها را خودش پیدا کند.
  
 ۱. داده: متن، عکس یا صدا جمع‌آوری می‌شود.
 ۲. آموزش: مدل حدس می‌زند، خطایش سنجیده می‌شود و عددهای داخلی‌اش کمی اصلاح می‌شوند. این کار بارها و بارها تکرار می‌شود.
 ۳. استفاده: مدل آموزش‌دیده روی ورودی تازه پیش‌بینی می‌کند.
  
-مدل‌های گفت‌وگو، متن را تکه‌تکه می‌سازند و هر بار محتمل‌ترین ادامه‌ها را می‌سنجند. برای همین روان می‌نویسند، اما ممکن است اشتباه کنند. پاسخ‌های مهم را همیشه بررسی کن.`],
-  ["نعمان کیست؟", `نعمان سالارزهی علاقه‌مند به فناوری، برنامه‌نویسی و هوش مصنوعی است و در مسیر توسعه‌ی نرم‌افزار یاد می‌گیرد و می‌سازد.
+مدل‌های گفت‌وگو، متن را تکه‌تکه می‌سازند و هر بار محتمل‌ترین ادامه‌ها را می‌سنجند. برای همین روان می‌نویسند، اما ممکن است اشتباه کنند. پاسخ‌های مهم را همیشه بررسی کن.`,
+  ],
+  [
+    "نعمان کیست؟",
+    `نعمان سالارزهی علاقه‌مند به فناوری، برنامه‌نویسی و هوش مصنوعی است و در مسیر توسعه‌ی نرم‌افزار یاد می‌گیرد و می‌سازد.
  
 مسیرش از iLearn شروع شد و با دوره‌های پارک علم و فناوری و CS50x ادامه پیدا کرد. به ساخت محصول دیجیتال و ربات علاقه دارد و می‌خواهد روزی استارتاپ خودش را راه بیندازد.
  
-باورش این است: محدودیت‌ها پایان مسیر نیستند؛ نقطه‌ی شروع نوآوری‌اند.`],
-  ["برنامه‌نویسی را از کجا شروع کنم؟", `۱. یک هدف کوچک انتخاب کن: صفحه‌ی وب، ربات یا یک ابزار ساده.
+باورش این است: محدودیت‌ها پایان مسیر نیستند؛ نقطه‌ی شروع نوآوری‌اند.`,
+  ],
+  [
+    "برنامه‌نویسی را از کجا شروع کنم؟",
+    `۱. یک هدف کوچک انتخاب کن: صفحه‌ی وب، ربات یا یک ابزار ساده.
 ۲. یک زبان انتخاب کن: برای وب HTML، CSS و JavaScript؛ برای شروع عمومی Python.
 ۳. مفاهیم پایه را یاد بگیر: متغیر، شرط، حلقه و تابع.
 ۴. از همان روزهای اول چیزی بساز، حتی خیلی کوچک.
 ۵. با Git کارهایت را ذخیره کن.
  
-دوره‌ی CS50x شروع خوبی برای فهم پایه‌های علوم کامپیوتر است. هر روز کمی تمرین، بهتر از یک روز طولانی در هفته است.`],
-  ["چطور با نعمان در ارتباط باشم؟", `خوشحال می‌شوم پیام بدهی!`],
+دوره‌ی CS50x شروع خوبی برای فهم پایه‌های علوم کامپیوتر است. هر روز کمی تمرین، بهتر از یک روز طولانی در هفته است.`,
+  ],
+  ["چطور با نعمان در ارتباط باشم؟", "خوشحال می‌شوم پیام بدهی!", "contact"],
 ];
- 
-const ICONS = { normal: "😊", happy: "😄", surprised: "😲", shy: "🤭", wink: "😉", excited: "😍", sleepy: "😴", thinking: "🤔" };
- 
-document.head.append(Object.assign(document.createElement("style"), { textContent: CSS }));
-document.body.insertAdjacentHTML("beforeend", `
+
+const ICONS = {
+  normal: "😊",
+  happy: "😄",
+  surprised: "😲",
+  shy: "🤭",
+  wink: "😉",
+  excited: "😍",
+  sleepy: "😴",
+  thinking: "🤔",
+};
+
+document.head.append(
+  Object.assign(document.createElement("style"), { textContent: CSS }),
+);
+document.body.insertAdjacentHTML(
+  "beforeend",
+  `
   <div class="bot-panel" id="bot-panel" role="dialog" aria-label="ربات راهنما" hidden>
-    <div class="bot-head"><strong>سلام! من ربات راهنمام</strong><button type="button" id="bot-close" aria-label="بستن">✕</button></div>
-    <p class="bot-hint">یکی از سؤال‌ها را انتخاب کن.</p>
-    <div class="bot-questions"></div>
-    <p class="bot-answer" aria-live="polite"></p>
-    <div class="bot-moods"></div>
-    <small id="bot-status"></small>
+    <div class="tg-head">
+      <span class="tg-avatar" aria-hidden="true">🤖</span>
+      <div class="tg-name"><strong>ربات راهنما</strong><small id="tg-status">آنلاین</small></div>
+      <button type="button" class="tg-icon" id="tg-mood" aria-label="حالت‌های من">🙂</button>
+      <button type="button" class="tg-icon" id="tg-new" aria-label="گفت‌وگوی جدید">↻</button>
+      <button type="button" class="tg-icon" id="bot-close" aria-label="بستن">✕</button>
+    </div>
+    <div class="tg-body" aria-live="polite"></div>
+    <div class="bot-moods tg-moods" hidden><small id="bot-status"></small></div>
+    <div class="tg-keys"></div>
   </div>
-  <button class="bot-btn" type="button" aria-label="ربات راهنما" aria-expanded="false" aria-controls="bot-panel">${SVG}</button>`);
- 
+  <button class="bot-btn" type="button" aria-label="ربات راهنما" aria-expanded="false" aria-controls="bot-panel">${SVG}</button>`,
+);
+
 const $ = (s) => document.querySelector(s);
-const button = $(".bot-btn"), panel = $("#bot-panel"), answer = $(".bot-answer");
+const button = $(".bot-btn"),
+  panel = $("#bot-panel"),
+  chat = $(".tg-body");
 const svg = $("#titaniumRobotSvg");
 const still = matchMedia("(prefers-reduced-motion: reduce)");
- 
-      const MOODS = {
-        normal: {
-          label: 'عادی',
-          color: '#22d3ee',
-          coreColor: '#22d3ee',
-          blush: 0,
-          renderEyes: (c, isBlinking) => {
-            if (isBlinking) {
-              return {
-                left: `<rect x="148" y="156" width="32" height="5" rx="2.5" fill="${c}" />`,
-                right: `<rect x="220" y="156" width="32" height="5" rx="2.5" fill="${c}" />`,
-                mouth: ''
-              };
-            }
-            return {
-              left: `<rect x="150" y="138" width="28" height="36" rx="14" fill="${c}" /><circle cx="159" cy="147" r="4" fill="#ecfeff" opacity="0.85" />`,
-              right: `<rect x="222" y="138" width="28" height="36" rx="14" fill="${c}" /><circle cx="231" cy="147" r="4" fill="#ecfeff" opacity="0.85" />`,
-              mouth: `<path d="M192 184 Q200 189 208 184" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" opacity="0.7" />`
-            };
-          }
-        },
-        happy: {
-          label: 'خوشحال و خندان',
-          color: '#34d399',
-          coreColor: '#34d399',
-          blush: 0.45,
-          renderEyes: (c) => ({
-            left: `<path d="M148 164 Q164 134 180 164" fill="none" stroke="${c}" stroke-width="7.5" stroke-linecap="round" />`,
-            right: `<path d="M220 164 Q236 134 252 164" fill="none" stroke="${c}" stroke-width="7.5" stroke-linecap="round" />`,
-            mouth: `<path d="M188 182 Q200 194 212 182" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round" />`
-          })
-        },
-        surprised: {
-          label: 'متعجب',
-          color: '#fbbf24',
-          coreColor: '#fbbf24',
-          blush: 0,
-          renderEyes: (c) => ({
-            left: `<circle cx="164" cy="154" r="17" fill="${c}" /><circle cx="159" cy="148" r="5" fill="#fffbeb" opacity="0.9" />`,
-            right: `<circle cx="236" cy="154" r="17" fill="${c}" /><circle cx="231" cy="148" r="5" fill="#fffbeb" opacity="0.9" />`,
-            mouth: `<circle cx="200" cy="186" r="6" fill="none" stroke="${c}" stroke-width="3.5" />`
-          })
-        },
-        shy: {
-          label: 'خجالتی',
-          color: '#f472b6',
-          coreColor: '#f472b6',
-          blush: 0.95,
-          renderEyes: (c) => ({
-            left: `<path d="M150 156 Q164 166 178 156" fill="none" stroke="${c}" stroke-width="5.5" stroke-linecap="round" />`,
-            right: `<path d="M222 156 Q236 166 250 156" fill="none" stroke="${c}" stroke-width="5.5" stroke-linecap="round" />`,
-            mouth: `<path d="M192 184 Q196 188 200 184 Q204 188 208 184" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" />`
-          })
-        },
-        wink: {
-          label: 'چشمک',
-          color: '#38bdf8',
-          coreColor: '#38bdf8',
-          blush: 0.3,
-          renderEyes: (c) => ({
-            left: `<rect x="150" y="138" width="28" height="36" rx="14" fill="${c}" /><circle cx="159" cy="147" r="4" fill="#ecfeff" opacity="0.85" />`,
-            right: `<path d="M220 158 Q236 144 252 158" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round" />`,
-            mouth: `<path d="M190 184 Q202 191 212 182" fill="none" stroke="${c}" stroke-width="3.5" stroke-linecap="round" />`
-          })
-        },
-        excited: {
-          label: 'عاشق / ذوق‌زده',
-          color: '#fb7185',
-          coreColor: '#fb7185',
-          blush: 0.85,
-          renderEyes: (c) => ({
-            left: `<path d="M164 170 C164 170 144 156 144 143 C144 135 154 132 164 141 C174 132 184 135 184 143 C184 156 164 170 164 170 Z" fill="${c}" />`,
-            right: `<path d="M236 170 C236 170 216 156 216 143 C216 135 226 132 236 141 C246 132 256 135 256 143 C256 156 236 170 236 170 Z" fill="${c}" />`,
-            mouth: `<path d="M190 184 Q200 193 210 184" fill="none" stroke="${c}" stroke-width="3.5" stroke-linecap="round" />`
-          })
-        },
-        sleepy: {
-          label: 'خواب‌آلود',
-          color: '#60a5fa',
-          coreColor: '#3b82f6',
-          blush: 0,
-          renderEyes: (c) => ({
-            left: `<path d="M150 160 Q164 166 178 160" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round" opacity="0.65" />`,
-            right: `<path d="M222 160 Q236 166 250 160" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round" opacity="0.65" />`,
-            mouth: `<ellipse cx="200" cy="186" rx="4" ry="3" fill="${c}" opacity="0.55" />`
-          })
-        },
-        thinking: {
-          label: 'اسکن / متفکر',
-          color: '#a78bfa',
-          coreColor: '#a78bfa',
-          blush: 0,
-          renderEyes: (c) => ({
-            left: `<rect x="148" y="144" width="32" height="22" rx="8" fill="${c}" /><circle cx="164" cy="155" r="4" fill="#f5f3ff" />`,
-            right: `<rect x="220" y="148" width="32" height="14" rx="7" fill="${c}" />`,
-            mouth: `<line x1="191" y1="185" x2="209" y2="185" stroke="${c}" stroke-width="3.5" stroke-linecap="round" opacity="0.85" />`
-          })
-        }
+
+const MOODS = {
+  normal: {
+    label: "عادی",
+    color: "#22d3ee",
+    coreColor: "#22d3ee",
+    blush: 0,
+    renderEyes: (c, isBlinking) => {
+      if (isBlinking) {
+        return {
+          left: `<rect x="148" y="156" width="32" height="5" rx="2.5" fill="${c}" />`,
+          right: `<rect x="220" y="156" width="32" height="5" rx="2.5" fill="${c}" />`,
+          mouth: "",
+        };
+      }
+      return {
+        left: `<rect x="150" y="138" width="28" height="36" rx="14" fill="${c}" /><circle cx="159" cy="147" r="4" fill="#ecfeff" opacity="0.85" />`,
+        right: `<rect x="222" y="138" width="28" height="36" rx="14" fill="${c}" /><circle cx="231" cy="147" r="4" fill="#ecfeff" opacity="0.85" />`,
+        mouth: `<path d="M192 184 Q200 189 208 184" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" opacity="0.7" />`,
       };
- 
- 
-let currentMood = "normal", isBlinking = false;
+    },
+  },
+  happy: {
+    label: "خوشحال و خندان",
+    color: "#34d399",
+    coreColor: "#34d399",
+    blush: 0.45,
+    renderEyes: (c) => ({
+      left: `<path d="M148 164 Q164 134 180 164" fill="none" stroke="${c}" stroke-width="7.5" stroke-linecap="round" />`,
+      right: `<path d="M220 164 Q236 134 252 164" fill="none" stroke="${c}" stroke-width="7.5" stroke-linecap="round" />`,
+      mouth: `<path d="M188 182 Q200 194 212 182" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round" />`,
+    }),
+  },
+  surprised: {
+    label: "متعجب",
+    color: "#fbbf24",
+    coreColor: "#fbbf24",
+    blush: 0,
+    renderEyes: (c) => ({
+      left: `<circle cx="164" cy="154" r="17" fill="${c}" /><circle cx="159" cy="148" r="5" fill="#fffbeb" opacity="0.9" />`,
+      right: `<circle cx="236" cy="154" r="17" fill="${c}" /><circle cx="231" cy="148" r="5" fill="#fffbeb" opacity="0.9" />`,
+      mouth: `<circle cx="200" cy="186" r="6" fill="none" stroke="${c}" stroke-width="3.5" />`,
+    }),
+  },
+  shy: {
+    label: "خجالتی",
+    color: "#f472b6",
+    coreColor: "#f472b6",
+    blush: 0.95,
+    renderEyes: (c) => ({
+      left: `<path d="M150 156 Q164 166 178 156" fill="none" stroke="${c}" stroke-width="5.5" stroke-linecap="round" />`,
+      right: `<path d="M222 156 Q236 166 250 156" fill="none" stroke="${c}" stroke-width="5.5" stroke-linecap="round" />`,
+      mouth: `<path d="M192 184 Q196 188 200 184 Q204 188 208 184" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" />`,
+    }),
+  },
+  wink: {
+    label: "چشمک",
+    color: "#38bdf8",
+    coreColor: "#38bdf8",
+    blush: 0.3,
+    renderEyes: (c) => ({
+      left: `<rect x="150" y="138" width="28" height="36" rx="14" fill="${c}" /><circle cx="159" cy="147" r="4" fill="#ecfeff" opacity="0.85" />`,
+      right: `<path d="M220 158 Q236 144 252 158" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round" />`,
+      mouth: `<path d="M190 184 Q202 191 212 182" fill="none" stroke="${c}" stroke-width="3.5" stroke-linecap="round" />`,
+    }),
+  },
+  excited: {
+    label: "عاشق / ذوق‌زده",
+    color: "#fb7185",
+    coreColor: "#fb7185",
+    blush: 0.85,
+    renderEyes: (c) => ({
+      left: `<path d="M164 170 C164 170 144 156 144 143 C144 135 154 132 164 141 C174 132 184 135 184 143 C184 156 164 170 164 170 Z" fill="${c}" />`,
+      right: `<path d="M236 170 C236 170 216 156 216 143 C216 135 226 132 236 141 C246 132 256 135 256 143 C256 156 236 170 236 170 Z" fill="${c}" />`,
+      mouth: `<path d="M190 184 Q200 193 210 184" fill="none" stroke="${c}" stroke-width="3.5" stroke-linecap="round" />`,
+    }),
+  },
+  sleepy: {
+    label: "خواب‌آلود",
+    color: "#60a5fa",
+    coreColor: "#3b82f6",
+    blush: 0,
+    renderEyes: (c) => ({
+      left: `<path d="M150 160 Q164 166 178 160" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round" opacity="0.65" />`,
+      right: `<path d="M222 160 Q236 166 250 160" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round" opacity="0.65" />`,
+      mouth: `<ellipse cx="200" cy="186" rx="4" ry="3" fill="${c}" opacity="0.55" />`,
+    }),
+  },
+  thinking: {
+    label: "اسکن / متفکر",
+    color: "#a78bfa",
+    coreColor: "#a78bfa",
+    blush: 0,
+    renderEyes: (c) => ({
+      left: `<rect x="148" y="144" width="32" height="22" rx="8" fill="${c}" /><circle cx="164" cy="155" r="4" fill="#f5f3ff" />`,
+      right: `<rect x="220" y="148" width="32" height="14" rx="7" fill="${c}" />`,
+      mouth: `<line x1="191" y1="185" x2="209" y2="185" stroke="${c}" stroke-width="3.5" stroke-linecap="round" opacity="0.85" />`,
+    }),
+  },
+};
+
+let currentMood = "normal",
+  isBlinking = false;
 let moodTimer, idleTimer, sleepTimer, answerTimer;
- 
+const socialIcons = {
+  email: faEnvelope,
+  instagram: faInstagram,
+  telegram: faTelegram,
+  linkedin: faLinkedinIn,
+};
+
 function applyMood(name, pop = false) {
   const cfg = MOODS[name];
   currentMood = name;
-  Object.keys(MOODS).forEach((k) => svg.classList.toggle(`mood-${k}`, k === name));
-  ["chestCoreGlow", "thrusterGlow", "earGlowLeft", "earGlowRight", "antennaTipLeft"]
-    .forEach((id) => $(`#${id}`).setAttribute("fill", cfg.coreColor));
+  Object.keys(MOODS).forEach((k) =>
+    svg.classList.toggle(`mood-${k}`, k === name),
+  );
+  [
+    "chestCoreGlow",
+    "thrusterGlow",
+    "earGlowLeft",
+    "earGlowRight",
+    "antennaTipLeft",
+  ].forEach((id) => $(`#${id}`).setAttribute("fill", cfg.coreColor));
   $("#cheekLeft").style.opacity = $("#cheekRight").style.opacity = cfg.blush;
   const face = cfg.renderEyes(cfg.color, isBlinking);
   $("#eyeLeftSlot").innerHTML = face.left;
   $("#eyeRightSlot").innerHTML = face.right;
   $("#mouthSlot").innerHTML = face.mouth;
   $("#bot-status").textContent = `حالت: ${cfg.label}`;
-  document.querySelectorAll(".bot-moods button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.mood === name));
+  document
+    .querySelectorAll(".bot-moods button")
+    .forEach((b) => b.setAttribute("aria-pressed", b.dataset.mood === name));
   if (pop) {
     const wrap = $("#robotBounceWrapper");
     wrap.classList.remove("robot-pop");
@@ -647,20 +723,21 @@ function applyMood(name, pop = false) {
     wrap.classList.add("robot-pop");
   }
 }
- 
+
 // یک حالت را نشان بده و بعد به حالت عادی برگرد
 function react(name, ms = 2200) {
   clearTimeout(moodTimer);
   applyMood(name, true);
   moodTimer = setTimeout(() => applyMood("normal"), ms);
 }
- 
+
 function resetIdle() {
   clearInterval(idleTimer);
   clearTimeout(sleepTimer);
   idleTimer = setInterval(() => {
     const playful = ["happy", "wink", "thinking", "shy"];
-    if (currentMood === "normal") react(playful[Math.floor(Math.random() * playful.length)]);
+    if (currentMood === "normal")
+      react(playful[Math.floor(Math.random() * playful.length)]);
   }, 14000);
   sleepTimer = setTimeout(() => {
     clearInterval(idleTimer);
@@ -668,69 +745,184 @@ function resetIdle() {
     applyMood("sleepy");
   }, 45000);
 }
- 
+
 function wake() {
   if (currentMood === "sleepy") react("surprised", 1200);
   resetIdle();
 }
- 
+
 (function blink() {
-  setTimeout(() => {
-    if (currentMood === "normal") {
-      isBlinking = true;
-      applyMood("normal");
-      setTimeout(() => {
-        isBlinking = false;
-        if (currentMood === "normal") applyMood("normal");
-      }, 130);
-    }
-    blink();
-  }, 2600 + Math.random() * 3400);
+  setTimeout(
+    () => {
+      if (currentMood === "normal") {
+        isBlinking = true;
+        applyMood("normal");
+        setTimeout(() => {
+          isBlinking = false;
+          if (currentMood === "normal") applyMood("normal");
+        }, 130);
+      }
+      blink();
+    },
+    2600 + Math.random() * 3400,
+  );
 })();
- 
+
 function toggle(open) {
   panel.hidden = !open;
   button.setAttribute("aria-expanded", open);
   react(open ? "excited" : "wink", 1600);
 }
-button.addEventListener("click", () => { toggle(panel.hidden); resetIdle(); });
-$("#bot-close").addEventListener("click", () => { toggle(false); button.focus(); });
-addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) { toggle(false); button.focus(); } });
-button.addEventListener("pointerenter", () => { if (panel.hidden && currentMood === "normal") react("happy"); });
- 
-for (const [question, text] of QA) {
-  const b = Object.assign(document.createElement("button"), { type: "button", textContent: question });
+button.addEventListener("click", () => {
+  toggle(panel.hidden);
+  resetIdle();
+});
+$("#bot-close").addEventListener("click", () => {
+  toggle(false);
+  button.focus();
+});
+addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !panel.hidden) {
+    toggle(false);
+    button.focus();
+  }
+});
+button.addEventListener("pointerenter", () => {
+  if (panel.hidden && currentMood === "normal") react("happy");
+});
+
+function addMessage(who, text) {
+  const message = document.createElement("div");
+  message.className = `tg-msg tg-${who}`;
+  const time = new Date().toLocaleTimeString("fa-IR", {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+  message.append(
+    Object.assign(document.createElement("p"), { textContent: text }),
+    Object.assign(document.createElement("time"), { textContent: time }),
+  );
+  chat.append(message);
+  chat.scrollTop = chat.scrollHeight;
+  return message;
+}
+
+function contactButtons() {
+  const box = document.createElement("div");
+  const links = Object.assign(document.createElement("div"), {
+    className: "tg-social",
+  });
+  for (const { label, icon, url } of contacts) {
+    if (!url) continue;
+    const [width, height, , , path] = socialIcons[icon].icon;
+    const link = Object.assign(document.createElement("a"), {
+      href: url,
+      title: label,
+    });
+    link.setAttribute("aria-label", label);
+    if (url.startsWith("http"))
+      Object.assign(link, { target: "_blank", rel: "noopener" });
+    link.innerHTML = `<svg viewBox="0 0 ${width} ${height}" aria-hidden="true"><path d="${path}"/></svg>`;
+    links.append(link);
+  }
+  box.append(
+    Object.assign(document.createElement("p"), {
+      textContent: "با کلیک روی آیکون‌ها می‌توانی وارد شوی 👇",
+    }),
+    links,
+  );
+  return box;
+}
+
+const keys = document.querySelectorAll(".tg-keys");
+const lockKeys = (locked) =>
+  keys[0].querySelectorAll("button").forEach((b) => (b.disabled = locked));
+
+function newChat() {
+  clearTimeout(answerTimer);
+  lockKeys(false);
+  $("#tg-status").textContent = "آنلاین";
+  chat.replaceChildren();
+  addMessage("bot", "سلام! 👋 من ربات راهنمام. یکی از دکمه‌های پایین را بزن.");
+}
+
+for (const [question, text, type] of QA) {
+  const b = Object.assign(document.createElement("button"), {
+    type: "button",
+    textContent: question,
+  });
   b.addEventListener("click", () => {
     resetIdle();
-    clearTimeout(answerTimer);
     clearTimeout(moodTimer);
     applyMood("thinking", true);
-    answer.textContent = "دارم فکر می‌کنم...";
+    lockKeys(true);
+    addMessage("user", question);
+    const typing = Object.assign(document.createElement("div"), {
+      className: "tg-msg tg-bot tg-typing",
+    });
+    typing.innerHTML = "<i></i><i></i><i></i>";
+    chat.append(typing);
+    chat.scrollTop = chat.scrollHeight;
+    $("#tg-status").textContent = "در حال نوشتن…";
     answerTimer = setTimeout(() => {
-      answer.textContent = text;
+      typing.remove();
+      const message = addMessage("bot", text);
+      if (type === "contact")
+        message.querySelector("time").before(contactButtons());
+      chat.scrollTop = message.offsetTop - 60;
+      $("#tg-status").textContent = "آنلاین";
+      lockKeys(false);
       react("happy");
-      answer.scrollIntoView({ block: "start" });
-    }, 900);
+    }, 1100);
   });
-  $(".bot-questions").append(b);
+  $(".tg-keys").append(b);
 }
- 
+$("#tg-new").addEventListener("click", () => {
+  newChat();
+  react("wink", 1600);
+});
+$("#tg-mood").addEventListener(
+  "click",
+  () => ($(".tg-moods").hidden = !$(".tg-moods").hidden),
+);
+newChat();
+
 for (const [name, icon] of Object.entries(ICONS)) {
-  const b = Object.assign(document.createElement("button"), { type: "button", textContent: icon, title: MOODS[name].label });
+  const b = Object.assign(document.createElement("button"), {
+    type: "button",
+    textContent: icon,
+    title: MOODS[name].label,
+  });
   b.dataset.mood = name;
   b.setAttribute("aria-label", MOODS[name].label);
-  b.addEventListener("click", () => { resetIdle(); react(name, 6000); });
+  b.addEventListener("click", () => {
+    resetIdle();
+    react(name, 6000);
+  });
   $(".bot-moods").append(b);
 }
- 
+
 // دنبال‌کردن موس
-let tx = 0, ty = 0, x = 0, y = 0, frame = 0;
+let tx = 0,
+  ty = 0,
+  x = 0,
+  y = 0,
+  frame = 0;
 function follow() {
   x += (tx - x) * 0.09;
   y += (ty - y) * 0.09;
-  $("#headTiltGroup").setAttribute("transform", `translate(${(x * 6).toFixed(2)}, ${(y * 4.5).toFixed(2)})`);
-  $("#eyesParallaxGroup").setAttribute("transform", `translate(${(x * 11).toFixed(2)}, ${(y * 8).toFixed(2)})`);
-  frame = Math.abs(tx - x) + Math.abs(ty - y) > 0.005 ? requestAnimationFrame(follow) : 0;
+  $("#headTiltGroup").setAttribute(
+    "transform",
+    `translate(${(x * 6).toFixed(2)}, ${(y * 4.5).toFixed(2)})`,
+  );
+  $("#eyesParallaxGroup").setAttribute(
+    "transform",
+    `translate(${(x * 11).toFixed(2)}, ${(y * 8).toFixed(2)})`,
+  );
+  frame =
+    Math.abs(tx - x) + Math.abs(ty - y) > 0.005
+      ? requestAnimationFrame(follow)
+      : 0;
 }
 const clamp = (v) => Math.max(-1, Math.min(1, v));
 addEventListener("pointermove", (e) => {
@@ -742,42 +934,6 @@ addEventListener("pointermove", (e) => {
   if (!frame) frame = requestAnimationFrame(follow);
 });
 addEventListener("pointerdown", wake);
- 
+
 applyMood("normal");
 resetIdle();
-// ---------- آیکون‌های ارتباط ----------
-const socialIcons = { email: faEnvelope, instagram: faInstagram, telegram: faTelegram, linkedin: faLinkedinIn };
-
-document.head.append(Object.assign(document.createElement("style"), { textContent: `
-  .bot-social { margin-top: .8rem; }
-  .bot-social[hidden] { display: none; }
-  .bot-social div { display: flex; gap: .6rem; margin-top: .5rem; }
-  .bot-social a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--border); border-radius: 8px; transition: transform .2s, border-color .2s; }
-  .bot-social a:hover { transform: translateY(-3px); border-color: #00d1b2; }
-  .bot-social svg { width: 1.35rem; height: 1.35rem; fill: currentColor; }
-` }));
-
-answer.insertAdjacentHTML("afterend", `<div class="bot-social" hidden><p>با کلیک روی آیکون‌ها می‌توانی وارد شوی 👇</p><div></div></div>`);
-const socialBox = $(".bot-social");
-
-for (const { label, icon, url } of contacts) {
-  if (!url) continue; // تا آدرس نداشته باشد نمایش داده نمی‌شود
-  const [width, height, , , path] = socialIcons[icon].icon;
-  const link = Object.assign(document.createElement("a"), { href: url, title: label });
-  link.setAttribute("aria-label", label);
-  if (url.startsWith("http")) Object.assign(link, { target: "_blank", rel: "noopener" });
-  link.innerHTML = `<svg viewBox="0 0 ${width} ${height}" aria-hidden="true"><path d="${path}"/></svg>`;
-  socialBox.querySelector("div").append(link);
-}
-
-let socialTimer;
-document.querySelectorAll(".bot-questions button").forEach((button) => {
-  button.addEventListener("click", () => {
-    clearTimeout(socialTimer);
-    socialBox.hidden = true;
-    if (button.textContent.includes("ارتباط")) {
-      socialTimer = setTimeout(() => (socialBox.hidden = false), 900);
-    }
-  });
-});
- 
