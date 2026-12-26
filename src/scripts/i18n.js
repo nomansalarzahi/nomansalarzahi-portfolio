@@ -1,6 +1,11 @@
 // دو زبانه: متن فارسی سمت چپ، ترجمه‌ی انگلیسی سمت راست.
 // هر متن تازه‌ای به سایت اضافه کردی، ترجمه‌اش را هم اینجا بنویس.
 const EN = {
+      "من نعمان سالارزهی هستم؛ متولد ۱۳۸۴، از استان سیستان و بلوچستان.": "I’m Noman Salarzahi, born in 2005, from Sistan and Baluchestan province.",
+  "مسیر حرفه‌ای‌ام را در توسعه‌ی نرم‌افزار با ورود به دنیای فرانت‌اند و بک‌اند آغاز کردم و با تکیه بر JavaScript و Python، گام‌به‌گام به‌سوی توسعه‌دهنده‌ی فول‌استک شدن پیش می‌روم.": "I began my software development career in front end and back end, and with JavaScript and Python I am moving step by step toward becoming a full-stack developer.",
+  "هم‌راستا با مهندسی نرم‌افزار، بهره‌گیری هوشمندانه از هوش مصنوعی را در طراحی، بهینه‌سازی و رشد پروژه‌ها دنبال می‌کنم.": "Alongside software engineering, I put AI to thoughtful use in designing, optimising and growing projects.",
+  "با توکل بر خداوند، استمرار در یادگیری و نگاهی رو به جلو، امیدوارم در آینده‌ای نزدیک به دستاوردهایی اثرگذار و ماندگار دست یابم.": "With trust in God, continuous learning and an eye on the future, I hope to soon achieve work that has real and lasting impact.",
+  "آیولرن (aiolearn)": "aiolearn",
   آنلاین: "online",
   "در حال نوشتن…": "typing…",
   "گفت‌وگوی جدید": "New chat",

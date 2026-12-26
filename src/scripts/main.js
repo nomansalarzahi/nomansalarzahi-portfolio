@@ -1,4 +1,5 @@
 import "./robot.js";
+import "./advisor.js";
 import "./i18n.js";
 import { projects, contacts } from "../data/site.js";
 import {
